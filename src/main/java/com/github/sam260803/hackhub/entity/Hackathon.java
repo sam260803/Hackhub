@@ -1,8 +1,10 @@
 package com.github.sam260803.hackhub.entity;
 
-import com.github.sam260803.hackhub.state.Iscrizione;
+import com.github.sam260803.hackhub.state.InIscrizione;
 import com.github.sam260803.hackhub.state.StatoHackathon;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Hackathon {
     private int id;
@@ -15,12 +17,23 @@ public class Hackathon {
     private double premio;
     private int numMaxTeam;
     private StatoHackathon stato;
+    private MembroStaff organizzatore;
+    private MembroStaff giudice;
+    private List<MembroStaff> mentori = new ArrayList<>();
 
     public Hackathon() {
-        this.stato = new Iscrizione();
+        this.stato = new InIscrizione();
     }
 
-    public boolean validateSottomissione(Sottomissione s) {
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public boolean validaSottomissione(Sottomissione s) {
         return s != null && s.getMateriale() != null && !s.getMateriale().isBlank();
     }
 
@@ -101,5 +114,29 @@ public class Hackathon {
 
     public void setStato(StatoHackathon stato) {
         this.stato = stato;
+    }
+
+    public MembroStaff getOrganizzatore() {
+        return organizzatore;
+    }
+
+    public void setOrganizzatore(MembroStaff organizzatore) {
+        this.organizzatore = organizzatore;
+    }
+
+    public MembroStaff getGiudice() {
+        return giudice;
+    }
+
+    public void setGiudice(MembroStaff giudice) {
+        this.giudice = giudice;
+    }
+
+    public List<MembroStaff> getMentori() {
+        return mentori;
+    }
+
+    public void setMentori(List<MembroStaff> mentori) {
+        this.mentori = mentori;
     }
 }

@@ -40,7 +40,7 @@ public class GestoreInviaSottomissione {
             throw new IllegalArgumentException("Team della sottomissione mancante");
         }
 
-        Hackathon hackathon = hackathonRepository.getHackathon(data.getHackathon());
+        Hackathon hackathon = hackathonRepository.getHackathon(data.getHackathon().getId());
         if (hackathon == null) {
             throw new IllegalArgumentException("Hackathon inesistente");
         }

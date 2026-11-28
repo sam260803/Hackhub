@@ -35,7 +35,7 @@ public class GestoreCaricaSottomissione {
             throw new IllegalArgumentException("Hackathon della sottomissione mancante");
         }
 
-        Hackathon hackathon = hackathonRepository.getHackathon(bozza.getHackathon());
+        Hackathon hackathon = hackathonRepository.getHackathon(bozza.getHackathon().getId());
         if (hackathon == null) {
             throw new IllegalArgumentException("Hackathon inesistente");
         }
