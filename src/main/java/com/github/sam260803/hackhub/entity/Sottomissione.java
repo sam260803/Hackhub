@@ -13,6 +13,7 @@ public class Sottomissione {
     private Team team;
     private Hackathon hackathon;
     private Utente autore;
+    private Valutazione valutazione;
 
     public Sottomissione() {
         setStato(new Bozza());
@@ -83,5 +84,13 @@ public class Sottomissione {
 
     public void setAutore(Utente autore) {
         this.autore = autore;
+    }
+
+    public Valutazione getValutazione() {
+        return valutazione;
+    }
+
+    public void setValutazione(Valutazione valutazione) {
+        this.valutazione = valutazione;
     }
 }
