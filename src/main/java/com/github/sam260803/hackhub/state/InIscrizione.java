@@ -10,4 +10,9 @@ public class InIscrizione implements StatoHackathon {
         }
         hackathon.setStato(new InCorso());
     }
+
+    @Override
+    public void proclamaVincitore(Hackathon hackathon) {
+        throw new IllegalStateException("L'hackathon non è in valutazione: vincitore non proclamabile");
+    }
 }

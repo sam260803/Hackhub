@@ -10,4 +10,12 @@ public class InValutazione implements StatoHackathon {
         }
         hackathon.setStato(new Concluso());
     }
+
+    @Override
+    public void proclamaVincitore(Hackathon hackathon) {
+        if (hackathon == null) {
+            throw new IllegalArgumentException("L'hackathon non può essere null");
+        }
+        hackathon.setStato(new Concluso());
+    }
 }

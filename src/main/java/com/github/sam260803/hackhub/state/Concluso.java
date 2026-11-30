@@ -7,4 +7,9 @@ public class Concluso implements StatoHackathon {
     public void avanza(Hackathon hackathon) {
         throw new IllegalStateException("L'hackathon è concluso: nessuna ulteriore transizione è prevista");
     }
+
+    @Override
+    public void proclamaVincitore(Hackathon hackathon) {
+        throw new IllegalStateException("L'hackathon è concluso: il vincitore è già stato proclamato");
+    }
 }
