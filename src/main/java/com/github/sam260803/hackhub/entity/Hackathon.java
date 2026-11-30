@@ -20,6 +20,7 @@ public class Hackathon {
     private MembroStaff organizzatore;
     private MembroStaff giudice;
     private List<MembroStaff> mentori = new ArrayList<>();
+    private Team teamVincitore;
 
     public Hackathon() {
         this.stato = new InIscrizione();
@@ -42,6 +43,13 @@ public class Hackathon {
             throw new IllegalStateException("Stato dell'hackathon non impostato");
         }
         stato.avanza(h);
+    }
+
+    public void proclamaVincitore() {
+        if (stato == null) {
+            throw new IllegalStateException("Stato dell'hackathon non impostato");
+        }
+        stato.proclamaVincitore(this);
     }
 
     public String getNome() {
@@ -138,5 +146,13 @@ public class Hackathon {
 
     public void setMentori(List<MembroStaff> mentori) {
         this.mentori = mentori;
+    }
+
+    public Team getTeamVincitore() {
+        return teamVincitore;
+    }
+
+    public void setTeamVincitore(Team teamVincitore) {
+        this.teamVincitore = teamVincitore;
     }
 }
