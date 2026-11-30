@@ -81,4 +81,13 @@ public class Team {
     public void setHackathons(List<Hackathon> hackathons) {
         this.hackathons = hackathons;
     }
+
+    public Hackathon getHackathon(int id) {
+        for (Hackathon hackathon : hackathons) {
+            if (hackathon.getId() == id) {
+                return hackathon;
+            }
+        }
+        return null;
+    }
 }
