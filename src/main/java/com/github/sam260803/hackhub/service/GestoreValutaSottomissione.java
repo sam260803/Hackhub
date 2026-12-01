@@ -78,6 +78,7 @@ public class GestoreValutaSottomissione {
 
         valutazioneRepository.salva(nuovaValutazione);
         sottomissione.setValutazione(nuovaValutazione);
+        sottomissioneRepository.salva(sottomissione);
     }
 
     /**
