@@ -90,4 +90,16 @@ public class Team {
         }
         return null;
     }
+
+    public void addHackathon(Hackathon h) {
+        if (h == null) {
+            return;
+        }
+        if (hackathons == null) {
+            hackathons = new ArrayList<>();
+        }
+        if (!hackathons.contains(h)) {
+            hackathons.add(h);
+        }
+    }
 }
