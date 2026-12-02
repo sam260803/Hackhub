@@ -38,11 +38,11 @@ public class Hackathon {
         return s != null && s.getMateriale() != null && !s.getMateriale().isBlank();
     }
 
-    public void avanza(Hackathon h) {
+    public void avanzaStato() {
         if (stato == null) {
             throw new IllegalStateException("Stato dell'hackathon non impostato");
         }
-        stato.avanza(h);
+        stato.avanzaStato(this);
     }
 
     public void proclamaVincitore() {
