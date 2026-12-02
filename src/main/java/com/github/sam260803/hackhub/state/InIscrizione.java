@@ -4,7 +4,7 @@ import com.github.sam260803.hackhub.entity.Hackathon;
 
 public class InIscrizione implements StatoHackathon {
     @Override
-    public void avanza(Hackathon hackathon) {
+    public void avanzaStato(Hackathon hackathon) {
         if (hackathon == null) {
             throw new IllegalArgumentException("L'hackathon non può essere null");
         }
