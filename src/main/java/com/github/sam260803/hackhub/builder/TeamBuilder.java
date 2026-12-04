@@ -30,7 +30,7 @@ public class TeamBuilder {
         return this;
     }
 
-    public TeamBuilder membri(List<Utente> m) {
+    public TeamBuilder membro(List<Utente> m) {
         team.setMembri(m);
         return this;
     }
@@ -45,8 +45,8 @@ public class TeamBuilder {
         return this;
     }
 
-    public TeamBuilder hackathons(List<Hackathon> h) {
-        team.setHackathons(h);
+    public TeamBuilder hackathon(Hackathon h) {
+        team.addHackathon(h);
         return this;
     }
 
