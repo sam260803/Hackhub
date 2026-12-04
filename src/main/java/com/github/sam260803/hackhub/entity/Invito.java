@@ -6,11 +6,11 @@ import java.time.LocalDateTime;
 
 public class Invito {
     private int id;
-    private LocalDateTime dataInvito;
+    private LocalDateTime dataInvio;
     private StatoInvito stato;
     private Utente daUtente;
     private Utente perUtente;
-    private Team dalTeam;
+    private Team daTeam;
 
     public Invito() {
         setStato(new Pendente());
@@ -35,12 +35,12 @@ public class Invito {
         this.id = id;
     }
 
-    public LocalDateTime getDataInvito() {
-        return dataInvito;
+    public LocalDateTime getDataInvio() {
+        return dataInvio;
     }
 
-    public void setDataInvito(LocalDateTime dataInvito) {
-        this.dataInvito = dataInvito;
+    public void setDataInvio(LocalDateTime dataInvio) {
+        this.dataInvio = dataInvio;
     }
 
     public Utente getDaUtente() {
@@ -59,11 +59,11 @@ public class Invito {
         this.perUtente = perUtente;
     }
 
-    public Team getDalTeam() {
-        return dalTeam;
+    public Team getDaTeam() {
+        return daTeam;
     }
 
-    public void setDalTeam(Team dalTeam) {
-        this.dalTeam = dalTeam;
+    public void setDaTeam(Team daTeam) {
+        this.daTeam = daTeam;
     }
 }

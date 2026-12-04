@@ -13,8 +13,8 @@ public class InvitoBuilder {
         this.invito = new Invito();
     }
 
-    public InvitoBuilder dataInvito(LocalDateTime d) {
-        invito.setDataInvito(d);
+    public InvitoBuilder dataInvio(LocalDateTime d) {
+        invito.setDataInvio(d);
         return this;
     }
 
@@ -34,7 +34,7 @@ public class InvitoBuilder {
     }
 
     public InvitoBuilder daTeam(Team t) {
-        invito.setDalTeam(t);
+        invito.setDaTeam(t);
         return this;
     }
 

@@ -76,7 +76,7 @@ public class GestoreCreaTeam {
         // Un invito in stato PENDENTE per ciascun utente selezionato.
         for (Utente invitato : invitati) {
             Invito invito = new InvitoBuilder()
-                    .dataInvito(LocalDateTime.now())
+                    .dataInvio(LocalDateTime.now())
                     .stato(new Pendente())
                     .perUtente(invitato)
                     .daUtente(creatore)

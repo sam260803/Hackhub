@@ -57,7 +57,7 @@ public class GestoreAccettaInvito {
             throw new IllegalStateException("L'utente appartiene già a un team");
         }
 
-        Team team = corrente.getDalTeam();
+        Team team = corrente.getDaTeam();
         if (team == null) {
             throw new IllegalStateException("Team dell'invito mancante");
         }
