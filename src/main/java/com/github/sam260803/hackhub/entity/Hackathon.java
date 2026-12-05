@@ -145,7 +145,21 @@ public class Hackathon {
     }
 
     public void setMentori(List<MembroStaff> mentori) {
-        this.mentori = mentori;
+        this.mentori = mentori == null ? new ArrayList<>() : new ArrayList<>(mentori);
+    }
+
+    public void addMentore(MembroStaff m) {
+        if (m == null) {
+            return;
+        }
+        if (mentori == null) {
+            mentori = new ArrayList<>();
+        }
+        boolean giaPresente = mentori.stream()
+                .anyMatch(mentore -> mentore != null && mentore.getId() == m.getId());
+        if (!giaPresente) {
+            mentori.add(m);
+        }
     }
 
     public Team getTeamVincitore() {
