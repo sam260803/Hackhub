@@ -59,7 +59,7 @@ public class GestoreCreaTeam {
         // Gli utenti selezionati devono esistere; il creatore non viene invitato.
         List<Utente> invitati = new ArrayList<>();
         for (Utente selezionato : membriSelezionati(team)) {
-            Utente invitato = utenteRepository.getUser(selezionato.getId());
+            Utente invitato = utenteRepository.getUtente(selezionato.getId());
             if (invitato == null) {
                 throw new IllegalArgumentException("Utente invitato inesistente");
             }

@@ -47,7 +47,7 @@ public class GestoreAccettaInvito {
         if (perUtente == null) {
             throw new IllegalStateException("Destinatario dell'invito mancante");
         }
-        Utente utente = utenteRepository.getUser(perUtente.getId());
+        Utente utente = utenteRepository.getUtente(perUtente.getId());
         if (utente == null) {
             throw new IllegalArgumentException("Utente inesistente");
         }

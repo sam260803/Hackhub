@@ -7,7 +7,7 @@ import com.github.sam260803.hackhub.state.StatoInvito;
 import java.util.List;
 
 public interface UtenteRepository {
-    Utente getUser(int id);
+    Utente getUtente(int id);
 
     Team getTeam(int id);
 
