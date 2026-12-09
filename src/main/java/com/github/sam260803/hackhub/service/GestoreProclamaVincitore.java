@@ -42,7 +42,7 @@ public class GestoreProclamaVincitore {
 
         // Il vincitore può essere proclamato solo a valutazioni concluse.
         if (!(stato instanceof InValutazione)) {
-            throw new IllegalStateException("L'hackathon non è in valutazione");
+            throw new IllegalStateException("L'hackathon non è in stato InValutazione");
         }
 
         // Tutte le sottomissioni devono essere state valutate.

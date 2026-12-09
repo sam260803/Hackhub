@@ -43,7 +43,7 @@ public class GestoreCaricaSottomissione {
         // Solo un hackathon IN CORSO accetta caricamenti.
         if (!(hackathon.getStato() instanceof InCorso)) {
             throw new IllegalStateException(
-                    "L'hackathon non è in corso: caricamento non consentito");
+                    "L'hackathon non è in stato InCorso: caricamento non consentito");
         }
 
         // Il file deve rispettare formato e dimensione richiesti.

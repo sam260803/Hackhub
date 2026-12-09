@@ -31,12 +31,12 @@ public class GestoreChiudiTicket {
 
         // Il ticket deve essere ancora aperto.
         if (ticket.getStato() != StatoTicket.APERTO) {
-            throw new IllegalStateException("Il ticket non è aperto");
+            throw new IllegalStateException("Il ticket non è in stato APERTO");
         }
 
         Hackathon hackathon = ticket.getHackathon();
         if (hackathon == null || !(hackathon.getStato() instanceof InCorso)) {
-            throw new IllegalStateException("L'hackathon non è in corso");
+            throw new IllegalStateException("L'hackathon non è in stato InCorso");
         }
 
         ticket.setStato(StatoTicket.CHIUSO);

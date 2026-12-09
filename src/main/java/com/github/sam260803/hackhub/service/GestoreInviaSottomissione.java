@@ -55,7 +55,8 @@ public class GestoreInviaSottomissione {
 
         // L'invio è consentito solo se l'hackathon è IN CORSO.
         if (!(stato instanceof InCorso)) {
-            throw new IllegalStateException("L'hackathon non è in corso: invio non consentito");
+            throw new IllegalStateException(
+                    "L'hackathon non è in stato InCorso: invio non consentito");
         }
 
         // Nessuna bozza presente: occorre prima caricare una sottomissione.

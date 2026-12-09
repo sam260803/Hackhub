@@ -14,6 +14,6 @@ public class InIscrizione implements StatoHackathon {
     @Override
     public void proclamaVincitore(Hackathon hackathon) {
         throw new IllegalStateException(
-                "L'hackathon non è in valutazione: vincitore non proclamabile");
+                "L'hackathon non è in stato InValutazione: vincitore non proclamabile");
     }
 }

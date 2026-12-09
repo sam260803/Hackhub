@@ -52,12 +52,12 @@ public class GestoreValutaSottomissione {
 
         // Solo un hackathon IN VALUTAZIONE accetta valutazioni.
         if (!(hackathon.getStato() instanceof InValutazione)) {
-            throw new IllegalStateException("L'hackathon non è in valutazione");
+            throw new IllegalStateException("L'hackathon non è in stato InValutazione");
         }
 
         // La sottomissione deve essere stata inviata.
         if (!(sottomissione.getStato() instanceof Inviata)) {
-            throw new IllegalStateException("La sottomissione non è stata inviata");
+            throw new IllegalStateException("La sottomissione non è in stato Inviata");
         }
 
         MembroStaff giudice = hackathon.getGiudice();

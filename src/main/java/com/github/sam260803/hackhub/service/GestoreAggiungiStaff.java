@@ -38,7 +38,7 @@ public class GestoreAggiungiStaff {
         // Lo staff può essere aggiunto solo durante iscrizione o svolgimento.
         if (!(hackathon.getStato() instanceof InIscrizione)
                 && !(hackathon.getStato() instanceof InCorso)) {
-            throw new IllegalStateException("L'hackathon non è in iscrizione o in corso");
+            throw new IllegalStateException("L'hackathon non è in stato InIscrizione o InCorso");
         }
 
         if (staff.getRuolo() == RuoloStaff.GIUDICE) {
