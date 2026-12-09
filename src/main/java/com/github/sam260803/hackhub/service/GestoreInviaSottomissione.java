@@ -60,7 +60,8 @@ public class GestoreInviaSottomissione {
 
         // Nessuna bozza presente: occorre prima caricare una sottomissione.
         if (sottomissione == null) {
-            throw new IllegalArgumentException("Nessuna bozza presente: eseguire prima Carica Sottomissione");
+            throw new IllegalArgumentException(
+                    "Nessuna bozza presente: eseguire prima Carica Sottomissione");
         }
 
         // Registra data/ora di invio e passa la sottomissione allo stato INVIATA.

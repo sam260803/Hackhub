@@ -39,7 +39,8 @@ public class GestoreValutaSottomissione {
             throw new IllegalStateException("Hackathon della sottomissione mancante");
         }
 
-        Hackathon hackathon = hackathonRepository.getHackathon(sottomissione.getHackathon().getId());
+        Hackathon hackathon = hackathonRepository.getHackathon(
+                sottomissione.getHackathon().getId());
         if (hackathon == null) {
             throw new IllegalArgumentException("Hackathon inesistente");
         }
