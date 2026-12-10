@@ -71,6 +71,7 @@ public class GestoreAccettaInvito {
             team.getMembri().add(utente);
         }
         teamRepository.salva(team);
+        utenteRepository.salva(utente);
 
         // L'invito passa allo stato ACCETTATO tramite lo State pattern.
         corrente.getStato().accetta();

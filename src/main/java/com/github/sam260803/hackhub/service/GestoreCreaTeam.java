@@ -38,11 +38,11 @@ public class GestoreCreaTeam {
         }
 
         Team team = data.build();
-        Utente creatore = team.getCreatore();
+        Utente creatoreRiferimento = team.getCreatore();
         if (team.getNome() == null || team.getNome().isBlank()) {
             throw new IllegalArgumentException("Il nome del team è obbligatorio");
         }
-        if (creatore == null) {
+        if (creatoreRiferimento == null) {
             throw new IllegalArgumentException("Il creatore del team è obbligatorio");
         }
 
@@ -52,8 +52,13 @@ public class GestoreCreaTeam {
         }
 
         // Il creatore non deve appartenere a un altro team.
-        if (utenteRepository.getUserTeam(creatore.getId()) != null) {
+        if (utenteRepository.getUserTeam(creatoreRiferimento.getId()) != null) {
             throw new IllegalArgumentException("L'utente appartiene già a un team");
+        }
+
+        Utente creatore = utenteRepository.getUtente(creatoreRiferimento.getId());
+        if (creatore == null) {
+            throw new IllegalArgumentException("Creatore inesistente");
         }
 
         // Gli utenti selezionati devono esistere; il creatore non viene invitato.
@@ -72,6 +77,7 @@ public class GestoreCreaTeam {
         team.setMembri(new ArrayList<>(List.of(creatore)));
         teamRepository.salva(team);
         creatore.setTeam(team);
+        utenteRepository.salva(creatore);
 
         // Un invito in stato PENDENTE per ciascun utente selezionato.
         for (Utente invitato : invitati) {
