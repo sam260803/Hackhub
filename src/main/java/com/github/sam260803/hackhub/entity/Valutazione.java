@@ -1,12 +1,27 @@
 package com.github.sam260803.hackhub.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import java.time.LocalDateTime;
 
+@Entity
 public class Valutazione {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Column(length = 1000)
     private String giudizio;
     private int punteggio;
+    @OneToOne
+    @JoinColumn(name = "sottomissione_id", unique = true)
     private Sottomissione sottomissione;
+    @ManyToOne
     private MembroStaff giudice;
     private LocalDateTime dataValutazione;
 

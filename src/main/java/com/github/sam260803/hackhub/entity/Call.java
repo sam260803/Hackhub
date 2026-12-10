@@ -1,15 +1,35 @@
 package com.github.sam260803.hackhub.entity;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import java.time.LocalDateTime;
 
+@Entity
 public class Call {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @OneToOne
+    @JoinColumn(name = "ticket_id", unique = true)
     private Ticket ticket;
+    @ManyToOne
     private Team team;
+    @ManyToOne
     private Hackathon hackathon;
+    @ManyToOne
     private MembroStaff mentore;
+    @Column(length = 2000)
     private String descrizione;
     private LocalDateTime dataInizio;
+    @Enumerated(EnumType.STRING)
     private StatoCall stato;
     private String riferimentoCalendar;
 
