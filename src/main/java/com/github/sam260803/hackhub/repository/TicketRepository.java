@@ -1,13 +1,23 @@
 package com.github.sam260803.hackhub.repository;
 
-import com.github.sam260803.hackhub.entity.Ticket;
 import com.github.sam260803.hackhub.entity.StatoTicket;
+import com.github.sam260803.hackhub.entity.Ticket;
 import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-public interface TicketRepository {
-    Ticket getTicket(int id);
+public interface TicketRepository extends JpaRepository<Ticket, Integer> {
 
-    List<Ticket> getTickets(int idHackathon, StatoTicket stato);
+    default Ticket getTicket(int id) {
+        return findById(id).orElse(null);
+    }
 
-    void salva(Ticket t);
+    @Query("select t from Ticket t where t.hackathon.id = :idHackathon and t.stato = :stato")
+    List<Ticket> getTickets(@Param("idHackathon") int idHackathon,
+                            @Param("stato") StatoTicket stato);
+
+    default void salva(Ticket t) {
+        save(t);
+    }
 }
