@@ -2,24 +2,41 @@ package com.github.sam260803.hackhub.entity;
 
 import com.github.sam260803.hackhub.state.InIscrizione;
 import com.github.sam260803.hackhub.state.StatoHackathon;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class Hackathon {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nome;
     private LocalDateTime dataInizio;
     private LocalDateTime dataFine;
+    @Column(length = 2000)
     private String regolamento;
     private LocalDateTime scadenzaIscrizioni;
     private String luogo;
     private double premio;
     private int numMaxTeam;
+    @Convert(converter = StatoHackathonConverter.class)
     private StatoHackathon stato;
+    @ManyToOne
     private MembroStaff organizzatore;
+    @ManyToOne
     private MembroStaff giudice;
+    @ManyToMany
     private List<MembroStaff> mentori = new ArrayList<>();
+    @ManyToOne
     private Team teamVincitore;
 
     public Hackathon() {
