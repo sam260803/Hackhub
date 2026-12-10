@@ -1,5 +1,6 @@
 package com.github.sam260803.hackhub.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +21,7 @@ public class Utente {
     private int id;
     private String nome;
     private String cognome;
+    @Column(unique = true)
     private String email;
     private String password;
     private LocalDateTime dataRegistrazione;
