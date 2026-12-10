@@ -2,21 +2,46 @@ package com.github.sam260803.hackhub.entity;
 
 import com.github.sam260803.hackhub.state.Bozza;
 import com.github.sam260803.hackhub.state.StatoSottomissione;
+import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.PostLoad;
 import java.time.LocalDateTime;
 
+@Entity
 public class Sottomissione {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
+    @Column(length = 1000)
     private String materiale;
     private LocalDateTime dataCaricamento;
     private LocalDateTime dataInvio;
+    @Convert(converter = StatoSottomissioneConverter.class)
     private StatoSottomissione stato;
+    @ManyToOne
     private Team team;
+    @ManyToOne
     private Hackathon hackathon;
+    @ManyToOne
     private Utente autore;
+    @OneToOne(mappedBy = "sottomissione")
     private Valutazione valutazione;
 
     public Sottomissione() {
         setStato(new Bozza());
+    }
+
+    @PostLoad
+    private void ripristinaContestoStato() {
+        if (stato != null) {
+            stato.impostaContesto(this);
+        }
     }
 
     public int getId() {
