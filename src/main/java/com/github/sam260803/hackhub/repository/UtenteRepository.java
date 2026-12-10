@@ -5,13 +5,26 @@ import com.github.sam260803.hackhub.entity.Team;
 import com.github.sam260803.hackhub.entity.Utente;
 import com.github.sam260803.hackhub.state.StatoInvito;
 import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
-public interface UtenteRepository {
-    Utente getUtente(int id);
+public interface UtenteRepository extends JpaRepository<Utente, Integer> {
 
-    Team getTeam(int id);
+    default Utente getUtente(int id) {
+        return findById(id).orElse(null);
+    }
 
-    Team getUserTeam(int id);
+    @Query("select u.team from Utente u where u.id = :id")
+    Team getTeam(@Param("id") int id);
 
-    List<Invito> getInviti(Utente utente, StatoInvito stato);
+    @Query("select u.team from Utente u where u.id = :id")
+    Team getUserTeam(@Param("id") int id);
+
+    @Query("select i from Invito i where i.perUtente = :utente and i.stato = :stato")
+    List<Invito> getInviti(@Param("utente") Utente utente, @Param("stato") StatoInvito stato);
+
+    default void salva(Utente u) {
+        save(u);
+    }
 }
