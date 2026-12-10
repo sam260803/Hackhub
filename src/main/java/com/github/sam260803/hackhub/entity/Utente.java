@@ -1,17 +1,28 @@
 package com.github.sam260803.hackhub.entity;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
 public class Utente {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
     private String nome;
     private String cognome;
     private String email;
     private String password;
     private LocalDateTime dataRegistrazione;
+    @ManyToOne
     private Team team;
+    @OneToMany(mappedBy = "perUtente")
     private List<Invito> inviti = new ArrayList<>();
 
     public int getId() {
