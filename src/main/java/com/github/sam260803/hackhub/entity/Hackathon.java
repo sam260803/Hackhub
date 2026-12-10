@@ -5,6 +5,7 @@ import com.github.sam260803.hackhub.state.StatoHackathon;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -13,6 +14,8 @@ import jakarta.persistence.ManyToOne;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 @Entity
 public class Hackathon {
@@ -34,7 +37,8 @@ public class Hackathon {
     private MembroStaff organizzatore;
     @ManyToOne
     private MembroStaff giudice;
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
     private List<MembroStaff> mentori = new ArrayList<>();
     @ManyToOne
     private Team teamVincitore;

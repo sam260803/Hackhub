@@ -1,6 +1,7 @@
 package com.github.sam260803.hackhub.entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -10,6 +11,8 @@ import jakarta.persistence.OneToMany;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 @Entity
 public class Team {
@@ -20,13 +23,15 @@ public class Team {
     private LocalDateTime dataCreazione;
     @ManyToOne
     private Utente creatore;
-    @OneToMany(mappedBy = "team")
+    @OneToMany(mappedBy = "team", fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
     private List<Utente> membri = new ArrayList<>();
     @OneToMany(mappedBy = "daTeam")
     private List<Invito> inviti = new ArrayList<>();
     @OneToMany(mappedBy = "team")
     private List<Sottomissione> sottomissioni = new ArrayList<>();
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
     private List<Hackathon> hackathons = new ArrayList<>();
 
     public int getId() {

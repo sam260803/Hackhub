@@ -5,6 +5,7 @@ import com.github.sam260803.hackhub.state.StatoSottomissione;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -30,7 +31,7 @@ public class Sottomissione {
     private Hackathon hackathon;
     @ManyToOne
     private Utente autore;
-    @OneToOne(mappedBy = "sottomissione")
+    @OneToOne(mappedBy = "sottomissione", fetch = FetchType.EAGER)
     private Valutazione valutazione;
 
     public Sottomissione() {

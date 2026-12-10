@@ -3,6 +3,7 @@ package com.github.sam260803.hackhub.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -10,6 +11,8 @@ import jakarta.persistence.ManyToMany;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 @Entity
 public class MembroStaff {
@@ -23,7 +26,8 @@ public class MembroStaff {
     private LocalDateTime dataRegistrazione;
     @Enumerated(EnumType.STRING)
     private RuoloStaff ruolo;
-    @ManyToMany(mappedBy = "mentori")
+    @ManyToMany(mappedBy = "mentori", fetch = FetchType.EAGER)
+    @Fetch(FetchMode.SELECT)
     private List<Hackathon> hackathons = new ArrayList<>();
 
     public int getId() {
