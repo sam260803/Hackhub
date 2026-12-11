@@ -1,5 +1,6 @@
 package com.github.sam260803.hackhub.entity;
 
+import com.github.sam260803.hackhub.state.Archiviato;
 import com.github.sam260803.hackhub.state.Concluso;
 import com.github.sam260803.hackhub.state.InCorso;
 import com.github.sam260803.hackhub.state.InIscrizione;
@@ -29,6 +30,7 @@ public class StatoHackathonConverter implements AttributeConverter<StatoHackatho
             case "InCorso" -> new InCorso();
             case "InValutazione" -> new InValutazione();
             case "Concluso" -> new Concluso();
+            case "Archiviato" -> new Archiviato();
             default -> throw new IllegalArgumentException("Stato hackathon sconosciuto: " + value);
         };
     }

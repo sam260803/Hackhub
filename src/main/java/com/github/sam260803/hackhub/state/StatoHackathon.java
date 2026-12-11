@@ -6,4 +6,6 @@ public interface StatoHackathon {
     void avanzaStato(Hackathon hackathon);
 
     void proclamaVincitore(Hackathon hackathon);
+
+    void archivia(Hackathon hackathon);
 }

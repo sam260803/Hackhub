@@ -18,4 +18,10 @@ public class InValutazione implements StatoHackathon {
         }
         hackathon.setStato(new Concluso());
     }
+
+    @Override
+    public void archivia(Hackathon hackathon) {
+        throw new IllegalStateException(
+                "Solo un hackathon in stato Concluso può essere archiviato");
+    }
 }

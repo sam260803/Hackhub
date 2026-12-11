@@ -14,4 +14,12 @@ public class Concluso implements StatoHackathon {
         throw new IllegalStateException(
                 "L'hackathon è concluso: il vincitore è già stato proclamato");
     }
+
+    @Override
+    public void archivia(Hackathon hackathon) {
+        if (hackathon == null) {
+            throw new IllegalArgumentException("L'hackathon non può essere null");
+        }
+        hackathon.setStato(new Archiviato());
+    }
 }
