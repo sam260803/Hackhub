@@ -73,6 +73,13 @@ public class Hackathon {
         stato.proclamaVincitore(this);
     }
 
+    public void archivia() {
+        if (stato == null) {
+            throw new IllegalStateException("Stato dell'hackathon non impostato");
+        }
+        stato.archivia(this);
+    }
+
     public String getNome() {
         return nome;
     }
