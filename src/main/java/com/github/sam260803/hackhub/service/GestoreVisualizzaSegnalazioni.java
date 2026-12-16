@@ -6,10 +6,12 @@ import com.github.sam260803.hackhub.entity.Segnalazione;
 import com.github.sam260803.hackhub.repository.HackathonRepository;
 import com.github.sam260803.hackhub.repository.SegnalazioneRepository;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Visualizza Segnalazioni".
  */
+@Service
 public class GestoreVisualizzaSegnalazioni {
     private final HackathonRepository hackathonRepository;
     private final SegnalazioneRepository segnalazioneRepository;

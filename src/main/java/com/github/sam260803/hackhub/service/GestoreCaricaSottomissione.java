@@ -8,10 +8,12 @@ import com.github.sam260803.hackhub.repository.SottomissioneRepository;
 import com.github.sam260803.hackhub.state.Bozza;
 import com.github.sam260803.hackhub.state.InCorso;
 import java.time.LocalDateTime;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Carica Sottomissione".
  */
+@Service
 public class GestoreCaricaSottomissione {
     private final SottomissioneRepository sottomissioneRepository;
     private final HackathonRepository hackathonRepository;

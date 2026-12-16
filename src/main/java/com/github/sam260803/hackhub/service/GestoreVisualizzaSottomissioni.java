@@ -6,10 +6,12 @@ import com.github.sam260803.hackhub.repository.HackathonRepository;
 import com.github.sam260803.hackhub.repository.SottomissioneRepository;
 import com.github.sam260803.hackhub.state.Inviata;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Visualizza Sottomissioni".
  */
+@Service
 public class GestoreVisualizzaSottomissioni {
     private final HackathonRepository hackathonRepository;
     private final SottomissioneRepository sottomissioneRepository;

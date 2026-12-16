@@ -7,10 +7,12 @@ import com.github.sam260803.hackhub.entity.RuoloStaff;
 import com.github.sam260803.hackhub.repository.HackathonRepository;
 import com.github.sam260803.hackhub.repository.MembroStaffRepository;
 import com.github.sam260803.hackhub.state.InIscrizione;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Crea Hackathon".
  */
+@Service
 public class GestoreCreaHackathon {
     private final HackathonRepository hackathonRepository;
     private final MembroStaffRepository membroStaffRepository;

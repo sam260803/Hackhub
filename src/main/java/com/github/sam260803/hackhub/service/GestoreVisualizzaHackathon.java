@@ -3,10 +3,12 @@ package com.github.sam260803.hackhub.service;
 import com.github.sam260803.hackhub.entity.Hackathon;
 import com.github.sam260803.hackhub.repository.HackathonRepository;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Visualizza Hackathon".
  */
+@Service
 public class GestoreVisualizzaHackathon {
     private final HackathonRepository hackathonRepository;
 

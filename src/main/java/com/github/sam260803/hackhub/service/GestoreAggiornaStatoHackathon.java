@@ -6,10 +6,12 @@ import com.github.sam260803.hackhub.state.InCorso;
 import com.github.sam260803.hackhub.state.InIscrizione;
 import java.time.LocalDateTime;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Aggiorna Stato Hackathon".
  */
+@Service
 public class GestoreAggiornaStatoHackathon {
     private final HackathonRepository hackathonRepository;
     private LocalDateTime dataCorrente;

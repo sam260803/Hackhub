@@ -11,10 +11,12 @@ import com.github.sam260803.hackhub.repository.TeamRepository;
 import com.github.sam260803.hackhub.repository.TicketRepository;
 import com.github.sam260803.hackhub.repository.UtenteRepository;
 import com.github.sam260803.hackhub.state.InCorso;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Apri Ticket".
  */
+@Service
 public class GestoreApriTicket {
     private final HackathonRepository hackathonRepository;
     private final TeamRepository teamRepository;

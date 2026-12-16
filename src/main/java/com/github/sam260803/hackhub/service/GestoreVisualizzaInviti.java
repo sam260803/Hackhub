@@ -5,10 +5,12 @@ import com.github.sam260803.hackhub.entity.Utente;
 import com.github.sam260803.hackhub.repository.UtenteRepository;
 import com.github.sam260803.hackhub.state.Pendente;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Visualizza Inviti".
  */
+@Service
 public class GestoreVisualizzaInviti {
     private final UtenteRepository utenteRepository;
 

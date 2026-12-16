@@ -7,10 +7,12 @@ import com.github.sam260803.hackhub.entity.Team;
 import com.github.sam260803.hackhub.repository.CallRepository;
 import com.github.sam260803.hackhub.repository.TeamRepository;
 import com.github.sam260803.hackhub.state.InCorso;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Accetta Call".
  */
+@Service
 public class GestoreAccettaCall {
     private final CallRepository callRepository;
     private final TeamRepository teamRepository;

@@ -8,10 +8,12 @@ import com.github.sam260803.hackhub.repository.TeamRepository;
 import com.github.sam260803.hackhub.repository.UtenteRepository;
 import com.github.sam260803.hackhub.state.Pendente;
 import java.util.ArrayList;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Accetta Invito".
  */
+@Service
 public class GestoreAccettaInvito {
     private final InvitoRepository invitoRepository;
     private final UtenteRepository utenteRepository;

@@ -13,10 +13,12 @@ import com.github.sam260803.hackhub.repository.MembroStaffRepository;
 import com.github.sam260803.hackhub.repository.TicketRepository;
 import com.github.sam260803.hackhub.state.InCorso;
 import java.time.LocalDateTime;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Proponi Call".
  */
+@Service
 public class GestoreProponiCall {
     private final TicketRepository ticketRepository;
     private final MembroStaffRepository membroStaffRepository;

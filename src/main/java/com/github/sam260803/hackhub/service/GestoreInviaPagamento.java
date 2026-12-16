@@ -3,10 +3,12 @@ package com.github.sam260803.hackhub.service;
 import com.github.sam260803.hackhub.entity.Hackathon;
 import com.github.sam260803.hackhub.repository.HackathonRepository;
 import com.github.sam260803.hackhub.state.Concluso;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Invia Pagamento".
  */
+@Service
 public class GestoreInviaPagamento {
     private final HackathonRepository hackathonRepository;
     private final SistemaDiPagamento sistemaDiPagamento;

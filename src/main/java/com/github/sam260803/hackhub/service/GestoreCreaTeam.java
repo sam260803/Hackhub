@@ -12,10 +12,12 @@ import com.github.sam260803.hackhub.state.Pendente;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Crea Team".
  */
+@Service
 public class GestoreCreaTeam {
     private final TeamRepository teamRepository;
     private final UtenteRepository utenteRepository;

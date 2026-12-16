@@ -5,10 +5,12 @@ import com.github.sam260803.hackhub.entity.StatoTicket;
 import com.github.sam260803.hackhub.entity.Ticket;
 import com.github.sam260803.hackhub.repository.TicketRepository;
 import com.github.sam260803.hackhub.state.InCorso;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Chiudi Ticket".
  */
+@Service
 public class GestoreChiudiTicket {
     private final TicketRepository ticketRepository;
 

@@ -9,10 +9,12 @@ import com.github.sam260803.hackhub.repository.TeamRepository;
 import com.github.sam260803.hackhub.state.InCorso;
 import com.github.sam260803.hackhub.state.StatoHackathon;
 import java.time.LocalDateTime;
+import org.springframework.stereotype.Service;
 
 /**
  * Gestore del caso d'uso "Invia Sottomissione".
  */
+@Service
 public class GestoreInviaSottomissione {
     private final SottomissioneRepository sottomissioneRepository;
     private final HackathonRepository hackathonRepository;
