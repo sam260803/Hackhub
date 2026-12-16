@@ -8,11 +8,13 @@ import com.github.sam260803.hackhub.repository.MembroStaffRepository;
 import com.github.sam260803.hackhub.state.InCorso;
 import com.github.sam260803.hackhub.state.InIscrizione;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Aggiungi Staff".
  */
 @Service
+@Transactional
 public class GestoreAggiungiStaff {
     private final HackathonRepository hackathonRepository;
     private final MembroStaffRepository membroStaffRepository;

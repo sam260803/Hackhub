@@ -14,11 +14,13 @@ import com.github.sam260803.hackhub.state.Archiviato;
 import com.github.sam260803.hackhub.state.Concluso;
 import java.time.LocalDateTime;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Segnala Team".
  */
 @Service
+@Transactional
 public class GestoreSegnalaTeam {
     private final HackathonRepository hackathonRepository;
     private final MembroStaffRepository membroStaffRepository;

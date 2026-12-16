@@ -8,11 +8,13 @@ import com.github.sam260803.hackhub.state.InIscrizione;
 import java.time.LocalDateTime;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Iscrivi Team".
  */
 @Service
+@Transactional
 public class GestoreIscriviTeam {
     private final HackathonRepository hackathonRepository;
     private final TeamRepository teamRepository;

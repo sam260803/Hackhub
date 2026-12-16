@@ -11,11 +11,13 @@ import com.github.sam260803.hackhub.repository.ValutazioneRepository;
 import com.github.sam260803.hackhub.state.InValutazione;
 import com.github.sam260803.hackhub.state.Inviata;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Valuta Sottomissione".
  */
 @Service
+@Transactional
 public class GestoreValutaSottomissione {
     private final HackathonRepository hackathonRepository;
     private final SottomissioneRepository sottomissioneRepository;

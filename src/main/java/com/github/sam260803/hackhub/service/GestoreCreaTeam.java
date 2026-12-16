@@ -13,11 +13,13 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Crea Team".
  */
 @Service
+@Transactional
 public class GestoreCreaTeam {
     private final TeamRepository teamRepository;
     private final UtenteRepository utenteRepository;

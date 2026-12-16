@@ -8,11 +8,13 @@ import com.github.sam260803.hackhub.repository.MembroStaffRepository;
 import com.github.sam260803.hackhub.repository.TicketRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Visualizza Ticket".
  */
 @Service
+@Transactional
 public class GestoreVisualizzaTicket {
     private final MembroStaffRepository membroStaffRepository;
     private final TicketRepository ticketRepository;

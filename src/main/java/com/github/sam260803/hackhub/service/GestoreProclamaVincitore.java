@@ -10,11 +10,13 @@ import com.github.sam260803.hackhub.state.InValutazione;
 import com.github.sam260803.hackhub.state.StatoHackathon;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Proclama Vincitore".
  */
 @Service
+@Transactional
 public class GestoreProclamaVincitore {
     private final HackathonRepository hackathonRepository;
     private final SottomissioneRepository sottomissioneRepository;

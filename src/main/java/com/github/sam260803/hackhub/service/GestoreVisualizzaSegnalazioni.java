@@ -7,11 +7,13 @@ import com.github.sam260803.hackhub.repository.HackathonRepository;
 import com.github.sam260803.hackhub.repository.SegnalazioneRepository;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Visualizza Segnalazioni".
  */
 @Service
+@Transactional
 public class GestoreVisualizzaSegnalazioni {
     private final HackathonRepository hackathonRepository;
     private final SegnalazioneRepository segnalazioneRepository;

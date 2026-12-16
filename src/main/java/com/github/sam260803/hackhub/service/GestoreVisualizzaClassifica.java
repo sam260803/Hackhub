@@ -11,11 +11,13 @@ import com.github.sam260803.hackhub.state.Inviata;
 import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Gestore del caso d'uso "Visualizza Classifica".
  */
 @Service
+@Transactional
 public class GestoreVisualizzaClassifica {
     private final HackathonRepository hackathonRepository;
     private final SottomissioneRepository sottomissioneRepository;
