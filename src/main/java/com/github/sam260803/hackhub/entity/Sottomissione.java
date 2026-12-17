@@ -1,5 +1,6 @@
 package com.github.sam260803.hackhub.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.github.sam260803.hackhub.state.Bozza;
 import com.github.sam260803.hackhub.state.StatoSottomissione;
 import jakarta.persistence.Column;
@@ -31,6 +32,7 @@ public class Sottomissione {
     private Hackathon hackathon;
     @ManyToOne
     private Utente autore;
+    @JsonIgnore
     @OneToOne(mappedBy = "sottomissione", fetch = FetchType.EAGER)
     private Valutazione valutazione;
 

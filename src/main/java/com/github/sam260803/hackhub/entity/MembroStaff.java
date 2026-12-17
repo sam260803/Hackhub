@@ -1,5 +1,6 @@
 package com.github.sam260803.hackhub.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -24,10 +25,12 @@ public class MembroStaff {
     private String cognome;
     @Column(unique = true)
     private String email;
+    @JsonIgnore
     private String password;
     private LocalDateTime dataRegistrazione;
     @Enumerated(EnumType.STRING)
     private RuoloStaff ruolo;
+    @JsonIgnore
     @ManyToMany(mappedBy = "mentori", fetch = FetchType.EAGER)
     @Fetch(FetchMode.SELECT)
     private List<Hackathon> hackathons = new ArrayList<>();

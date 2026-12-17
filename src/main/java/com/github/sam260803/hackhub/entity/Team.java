@@ -1,5 +1,6 @@
 package com.github.sam260803.hackhub.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -28,10 +29,13 @@ public class Team {
     @OneToMany(mappedBy = "team", fetch = FetchType.EAGER)
     @Fetch(FetchMode.SELECT)
     private List<Utente> membri = new ArrayList<>();
+    @JsonIgnore
     @OneToMany(mappedBy = "daTeam")
     private List<Invito> inviti = new ArrayList<>();
+    @JsonIgnore
     @OneToMany(mappedBy = "team")
     private List<Sottomissione> sottomissioni = new ArrayList<>();
+    @JsonIgnore
     @ManyToMany(fetch = FetchType.EAGER)
     @Fetch(FetchMode.SELECT)
     private List<Hackathon> hackathons = new ArrayList<>();
