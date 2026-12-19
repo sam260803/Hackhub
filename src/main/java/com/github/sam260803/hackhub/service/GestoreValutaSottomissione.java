@@ -78,7 +78,9 @@ public class GestoreValutaSottomissione {
 
         Valutazione vecchiaValutazione = sottomissione.getValutazione();
         if (vecchiaValutazione != null) {
+            sottomissione.setValutazione(null);
             valutazioneRepository.elimina(vecchiaValutazione.getId());
+            valutazioneRepository.flush();
         }
 
         valutazioneRepository.salva(nuovaValutazione);
