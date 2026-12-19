@@ -15,7 +15,8 @@ public class OpenApiConfig {
                 .version("1.0")
                 .description("API REST della piattaforma HackHub per la gestione di "
                         + "hackathon, team, sottomissioni, ticket, call e segnalazioni. "
-                        + "Dati demo: staff id 1=Organizzatore, 2=Giudice, 3=Mentore; "
+                        + "Dati demo: staff id 1=Organizzatore, 2=Giudice, 3=Mentore, "
+                        + "4=Giudice2, 5=Mentore2, 6=Mentore3, 7=Organizzatore2; "
                         + "utenti id 1=Mario, 2=Luigi (team Alpha), 3=Anna, 4=Paolo "
                         + "(team Beta), 5=Giulia, 6=Marco (senza team); hackathon id "
                         + "1=In Iscrizione, 2=In Corso, 3=In Valutazione, 4=Concluso."));

@@ -58,6 +58,13 @@ public class DataInitializer implements CommandLineRunner {
         MembroStaff mentore = staff("Mentore", "Demo",
                 "mentore@hackhub.it", RuoloStaff.MENTORE, now);
 
+        // Staff aggiuntivi per test automatici (non assegnati agli hackathon demo)
+        staff("Giudice", "Due", "giudice2@hackhub.it", RuoloStaff.GIUDICE, now);
+        staff("Mentore", "Due", "mentore2@hackhub.it", RuoloStaff.MENTORE, now);
+        staff("Mentore", "Tre", "mentore3@hackhub.it", RuoloStaff.MENTORE, now);
+        staff("Organizzatore", "Due", "organizzatore2@hackhub.it",
+                RuoloStaff.ORGANIZZATORE, now);
+
         Utente mario = utente("Mario", "Rossi", "mario@hackhub.it", now);
         Utente luigi = utente("Luigi", "Bianchi", "luigi@hackhub.it", now);
         Utente anna = utente("Anna", "Verdi", "anna@hackhub.it", now);
