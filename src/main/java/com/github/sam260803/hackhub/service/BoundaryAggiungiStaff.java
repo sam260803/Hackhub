@@ -28,7 +28,8 @@ public class BoundaryAggiungiStaff {
     @ApiResponse(responseCode = "409", description = "Stato dell'hackathon non compatibile")
     public Map<String, String> aggiungiStaff(
             @Parameter(description = "Identificativo dell'hackathon") @PathVariable int idHackathon,
-            @Parameter(description = "Identificativo del membro dello staff") @PathVariable int idStaff) {
+            @Parameter(description = "Identificativo del membro dello staff")
+            @PathVariable int idStaff) {
         gestore.aggiungiStaff(idStaff, idHackathon);
         return Map.of("message", "Staff aggiunto all'hackathon");
     }

@@ -29,7 +29,8 @@ public class BoundaryVisualizzaClassifica {
     @ApiResponse(responseCode = "400", description = "Hackathon inesistente")
     @ApiResponse(responseCode = "409", description = "Hackathon non in valutazione o concluso")
     public List<Valutazione> visualizzaClassifica(
-            @Parameter(description = "Identificativo dell'hackathon") @PathVariable int idHackathon) {
+            @Parameter(description = "Identificativo dell'hackathon")
+            @PathVariable int idHackathon) {
         return gestore.visualizzaClassifica(idHackathon);
     }
 }

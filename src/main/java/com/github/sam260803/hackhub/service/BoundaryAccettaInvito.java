@@ -26,7 +26,8 @@ public class BoundaryAccettaInvito {
             description = "Accetta l'invito indicato e aggiunge l'utente al team.")
     @ApiResponse(responseCode = "200", description = "Invito accettato")
     @ApiResponse(responseCode = "400", description = "Invito inesistente")
-    @ApiResponse(responseCode = "409", description = "Invito non più pendente o utente già in un team")
+    @ApiResponse(responseCode = "409",
+            description = "Invito non più pendente o utente già in un team")
     public Map<String, String> accettaInvito(
             @Parameter(description = "Identificativo dell'invito") @PathVariable int idInvito) {
         Invito invito = new Invito();

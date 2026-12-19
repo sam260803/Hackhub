@@ -21,8 +21,8 @@ public class BoundaryAggiornaStatoHackathon {
 
     @PostMapping("/aggiorna-stato")
     @Operation(summary = "Aggiorna stato hackathon",
-            description = "Avvia la verifica degli hackathon in iscrizione o in corso e ne aggiorna "
-                    + "lo stato in base alle date.")
+            description = "Avvia la verifica degli hackathon in iscrizione o in corso e ne "
+                    + "aggiorna lo stato in base alle date.")
     @ApiResponse(responseCode = "200", description = "Verifica completata")
     public Map<String, String> innescaVerifica() {
         gestore.innescaVerifica();

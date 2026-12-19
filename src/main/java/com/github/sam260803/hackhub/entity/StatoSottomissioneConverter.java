@@ -25,7 +25,8 @@ public class StatoSottomissioneConverter implements AttributeConverter<StatoSott
         return switch (value) {
             case "Bozza" -> new Bozza();
             case "Inviata" -> new Inviata();
-            default -> throw new IllegalArgumentException("Stato sottomissione sconosciuto: " + value);
+            default -> throw new IllegalArgumentException(
+                    "Stato sottomissione sconosciuto: " + value);
         };
     }
 }

@@ -34,7 +34,8 @@ public class BoundaryVisualizzaTicket {
             description = "Restituisce i ticket aperti relativi all'hackathon indicato.")
     @ApiResponse(responseCode = "200", description = "Elenco dei ticket aperti")
     public List<Ticket> visualizzaTicket(
-            @Parameter(description = "Identificativo dell'hackathon") @PathVariable int idHackathon) {
+            @Parameter(description = "Identificativo dell'hackathon")
+            @PathVariable int idHackathon) {
         return gestore.visualizzaTicket(idHackathon);
     }
 }

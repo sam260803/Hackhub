@@ -62,8 +62,8 @@ public class DataInitializer implements CommandLineRunner {
         Utente luigi = utente("Luigi", "Bianchi", "luigi@hackhub.it", now);
         Utente anna = utente("Anna", "Verdi", "anna@hackhub.it", now);
         Utente paolo = utente("Paolo", "Neri", "paolo@hackhub.it", now);
-        Utente giulia = utente("Giulia", "Gialli", "giulia@hackhub.it", now);
-        Utente marco = utente("Marco", "Blu", "marco@hackhub.it", now);
+        utente("Giulia", "Gialli", "giulia@hackhub.it", now);
+        utente("Marco", "Blu", "marco@hackhub.it", now);
 
         Team alpha = new Team();
         alpha.setNome("Alpha");
@@ -86,7 +86,7 @@ public class DataInitializer implements CommandLineRunner {
         paolo.setTeam(beta);
         utenteRepository.save(paolo);
 
-        Hackathon inIscrizione = hackathon("Hackathon In Iscrizione", new InIscrizione(),
+        hackathon("Hackathon In Iscrizione", new InIscrizione(),
                 now.plusDays(5), now.plusDays(7), now.plusDays(10), 1000,
                 organizzatore, giudice, mentore);
         Hackathon inCorso = hackathon("Hackathon In Corso", new InCorso(),

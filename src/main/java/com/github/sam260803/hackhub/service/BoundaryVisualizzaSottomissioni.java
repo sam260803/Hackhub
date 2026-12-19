@@ -26,7 +26,8 @@ public class BoundaryVisualizzaSottomissioni {
             description = "Restituisce le sottomissioni inviate relative all'hackathon indicato.")
     @ApiResponse(responseCode = "200", description = "Elenco delle sottomissioni inviate")
     public List<Sottomissione> visualizzaSottomissioni(
-            @Parameter(description = "Identificativo dell'hackathon") @PathVariable int idHackathon) {
+            @Parameter(description = "Identificativo dell'hackathon")
+            @PathVariable int idHackathon) {
         return gestore.visualizzaSottomissioni(idHackathon);
     }
 }

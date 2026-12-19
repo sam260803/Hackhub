@@ -39,7 +39,8 @@ public class BoundaryIscriviTeam {
     @ApiResponse(responseCode = "409", description = "Iscrizione non valida")
     public Map<String, String> iscriviTeam(
             @Parameter(description = "Identificativo dell'hackathon") @PathVariable int idHackathon,
-            @Parameter(description = "Identificativo del membro del team") @PathVariable int idMembro) {
+            @Parameter(description = "Identificativo del membro del team")
+            @PathVariable int idMembro) {
         gestore.iscriviTeam(idMembro, idHackathon);
         return Map.of("message", "Team iscritto all'hackathon");
     }

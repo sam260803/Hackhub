@@ -21,7 +21,8 @@ public class BoundaryVisualizzaHackathon {
 
     @GetMapping
     @Operation(summary = "Visualizza hackathon",
-            description = "Restituisce tutti gli hackathon non archiviati con le informazioni pubbliche.")
+            description = "Restituisce tutti gli hackathon non archiviati con le informazioni "
+                    + "pubbliche.")
     @ApiResponse(responseCode = "200", description = "Elenco degli hackathon")
     public List<Hackathon> visualizzaHackathon() {
         return gestore.visualizzaHackathon();

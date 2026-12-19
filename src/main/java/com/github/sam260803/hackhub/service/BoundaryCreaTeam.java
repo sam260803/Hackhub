@@ -28,7 +28,8 @@ public class BoundaryCreaTeam {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Crea team",
-            description = "Crea un nuovo team con il creatore e invia gli inviti agli utenti indicati.")
+            description = "Crea un nuovo team con il creatore e invia gli inviti agli utenti "
+                    + "indicati.")
     @ApiResponse(responseCode = "201", description = "Team creato")
     @ApiResponse(responseCode = "400", description = "Dati del team non validi")
     public Map<String, String> creaTeam(@RequestBody Team data) {
